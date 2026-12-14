@@ -1,0 +1,51 @@
+b) Demonstrate hello packets by defining port number.
+
+Server Program (serverhello.py)
+
+import socket
+# Define host and port
+HOST = '127.0.0.1' # localhost
+PORT = 12345 # Port number
+def start_server():
+ # Create a socket object
+ server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+ # Bind the socket to the address and port
+ server_socket.bind((HOST, PORT))
+ # Listen for incoming connections
+ server_socket.listen(1)
+ print(f"Server started. Listening on {HOST}:{PORT}")
+ while True:
+ # Accept a connection
+ conn, addr = server_socket.accept()
+ print(f"Connection established with {addr}")
+ # Receive data from the client
+ data = conn.recv(1024).decode('utf-8')
+ if data:
+ print(f"Received from client: {data}")
+ # Send a response back to the client
+ conn.sendall("Hello from Server".encode('utf-8'))
+ # Close the connection
+ conn.close()
+# Start the server
+start_server()
+
+Client Program (clienthello.py)
+
+import socket
+# Define host and port
+HOST = '127.0.0.1' # localhost
+PORT = 12345 # Port number
+def start_client():
+ # Create a socket object
+ client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+ # Connect to the server
+ client_socket.connect((HOST, PORT))
+ # Send a message to the server
+ client_socket.sendall("Hello from Client".encode('utf-8'))
+ # Receive data from the server
+ data = client_socket.recv(1024).decode('utf-8')
+ print(f"Received from server: {data}")
+ # Close the socket
+ client_socket.close()
+# Start the client
+start_client()
